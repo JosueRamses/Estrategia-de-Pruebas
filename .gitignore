@@ -1,0 +1,30 @@
+target/
+*.zip
+*.pdf
+evidencias/
+tools/
+*.ps1
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Configuracion local e IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.env
+.env.*
+!.env.example
+.mvn/maven.config
+.mvn/jvm.config
+settings.xml
+application-local.*
