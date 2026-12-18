@@ -29,3 +29,11 @@ Ejecutar desde esta carpeta con Java 21. Para PostgreSQL, Docker Desktop debe es
 ```
 
 El ciclo `verify` genera el contrato antes de verificar el proveedor. Maven genera automáticamente los resultados y reportes en `target/`.
+
+## Integración continua
+
+[![CI Spring Boot](https://github.com/JosueRamses/Estrategia-de-Pruebas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JosueRamses/Estrategia-de-Pruebas/actions/workflows/ci.yml)
+
+Trabaja en `desarrollo` y abre un pull request hacia `main`. GitHub Actions valida cada propuesta y cada push a `main`, incluidas las fusiones. Con Java 21, Maven ejecuta `clean verify` (Surefire para *Test y Failsafe para *IT). Si las pruebas pasan, Docker empaqueta el JAR ejecutable.
+
+En Actions, abre la ejecución del push y descarga el artefacto de la imagen durante los siguientes siete días. Extrae el ZIP y ejecuta `docker load -i imagen.tar.gz`. La etiqueta de `estrategia-pruebas` es el SHA completo del commit. Al ejecutar el contenedor, configura SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME y SPRING_DATASOURCE_PASSWORD para una base PostgreSQL accesible con el esquema de la aplicación. El flujo no publica credenciales ni despliega a un servidor.

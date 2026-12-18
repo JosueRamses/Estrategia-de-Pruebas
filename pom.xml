@@ -16,6 +16,7 @@
   <dependency><groupId>org.wiremock</groupId><artifactId>wiremock-standalone</artifactId><version>3.13.1</version><scope>test</scope></dependency>
  </dependencies>
  <build><plugins>
+  <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
   <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><systemPropertyVariables><pact.rootDir>${project.build.directory}/pacts</pact.rootDir><pact.writer.overwrite>true</pact.writer.overwrite></systemPropertyVariables></configuration></plugin>
   <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId><executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions></plugin>
   <plugin><groupId>org.pitest</groupId><artifactId>pitest-maven</artifactId><version>1.19.4</version><configuration><targetClasses><param>ec.edu.udla.CommissionService</param></targetClasses><targetTests><param>ec.edu.udla.CommissionServiceTest</param></targetTests><outputFormats><param>HTML</param><param>XML</param></outputFormats><timestampedReports>false</timestampedReports><threads>2</threads></configuration><dependencies><dependency><groupId>org.pitest</groupId><artifactId>pitest-junit5-plugin</artifactId><version>1.2.3</version></dependency></dependencies></plugin>
